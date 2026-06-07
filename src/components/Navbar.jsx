@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-scroll'
+import { Drawer, Tooltip, Space } from 'antd'
+import { MenuOutlined, CloseOutlined, BulbOutlined, MoonOutlined } from '@ant-design/icons'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 import { useTheme } from '../hooks/useTheme'
 
@@ -14,37 +16,31 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        className={`fixed top-0 w-full z-[100] transition-all duration-500 ${
-          scrolled
-            ? 'border-b'
-            : ''
-        }`}
+        className={`fixed top-0 w-full z-[100] transition-all duration-500 ${scrolled ? 'border-b' : ''}`}
         style={scrolled ? {
-          background: 'rgba(12,12,14,0.85)',
+          background: 'var(--nav-bg)',
           backdropFilter: 'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
-          borderColor: 'rgba(255,255,255,0.07)',
+          borderColor: 'var(--nav-border)',
         } : {}}
         initial={{ y: -80 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
-        <div className="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 py-4 sm:py-5 flex items-center justify-between">
 
           {/* Wordmark */}
-          <Link
-            to="hero"
-            smooth
-            spy
-            className="cursor-pointer flex items-center gap-3 group"
-          >
+          <Link to="hero" smooth spy className="cursor-pointer flex items-center gap-3 group">
             <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-display font-black text-sm"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-display font-black text-sm select-none"
               style={{ background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)' }}
             >
               DD
             </div>
-            <span className="font-display font-bold text-[15px] text-white/80 group-hover:text-white transition-colors duration-200">
+            <span
+              className="font-display font-bold text-[15px] group-hover:text-violet-500 transition-colors duration-200 hidden sm:inline"
+              style={{ color: 'var(--text)', opacity: 0.85 }}
+            >
               Dhvani Desai
             </span>
           </Link>
@@ -57,8 +53,9 @@ export default function Navbar() {
                   to={l}
                   smooth
                   spy
-                  className="relative font-mono text-[11px] text-zinc-500 uppercase tracking-wider cursor-pointer px-4 py-2 rounded-lg transition-colors duration-200 hover:text-white"
-                  activeClass="text-white"
+                  className="relative font-mono text-[11px] uppercase tracking-wider cursor-pointer px-4 py-2 rounded-lg transition-colors duration-200 hover:text-violet-500"
+                  style={{ color: 'var(--muted)' }}
+                  activeClass="!text-violet-500"
                 >
                   {l}
                 </Link>
@@ -66,66 +63,86 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
-            {/* Dark mode toggle — full logic preserved */}
-            <button
-              onClick={toggle}
-              className="w-9 h-9 rounded-full flex items-center justify-center text-base transition-all duration-200 hover:scale-110"
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-              }}
-              aria-label="Toggle theme"
-            >
-              {dark ? '🌙' : '☀️'}
-            </button>
+          <Space size={8}>
+            {/* Theme toggle */}
+            <Tooltip title={dark ? 'Switch to light mode' : 'Switch to dark mode'} placement="bottom">
+              <button
+                onClick={toggle}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-base transition-all duration-200 hover:scale-110"
+                style={{
+                  background: 'var(--glass)',
+                  border: '1px solid var(--border2)',
+                  color: dark ? '#c4b5fd' : '#f59e0b',
+                }}
+                aria-label="Toggle theme"
+              >
+                {dark ? <MoonOutlined style={{ fontSize: 14 }} /> : <BulbOutlined style={{ fontSize: 14 }} />}
+              </button>
+            </Tooltip>
 
             {/* Mobile hamburger */}
             <button
-              className="md:hidden flex flex-col gap-1.5 p-2"
-              onClick={() => setOpen((o) => !o)}
-              aria-label="Menu"
+              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110"
+              style={{
+                background: 'var(--glass)',
+                border: '1px solid var(--border2)',
+                color: 'var(--muted)',
+              }}
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
             >
-              <span className={`block w-5 h-0.5 bg-zinc-300 rounded transition-transform duration-300 ${open ? 'rotate-45 translate-y-2' : ''}`} />
-              <span className={`block w-5 h-0.5 bg-zinc-300 rounded transition-opacity duration-300 ${open ? 'opacity-0' : ''}`} />
-              <span className={`block w-5 h-0.5 bg-zinc-300 rounded transition-transform duration-300 ${open ? '-rotate-45 -translate-y-2' : ''}`} />
+              <MenuOutlined style={{ fontSize: 14 }} />
             </button>
-          </div>
+          </Space>
         </div>
       </motion.nav>
 
-      {/* Mobile full-screen menu — all logic preserved */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-[99] flex flex-col items-center justify-center gap-10"
-            style={{ background: 'rgba(12,12,14,0.98)', backdropFilter: 'blur(20px)' }}
-            initial={{ opacity: 0, clipPath: 'circle(0% at 95% 3%)' }}
-            animate={{ opacity: 1, clipPath: 'circle(150% at 95% 3%)' }}
-            exit={{ opacity: 0, clipPath: 'circle(0% at 95% 3%)' }}
-            transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+      {/* Mobile Drawer */}
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        placement="right"
+        width="100%"
+        closeIcon={null}
+        styles={{ body: { padding: 0 }, wrapper: { boxShadow: 'none' } }}
+        style={{ background: 'var(--drawer-bg)', backdropFilter: 'blur(20px)' }}
+      >
+        <div className="flex flex-col items-center justify-center h-full gap-10 relative">
+          {/* Close button */}
+          <button
+            onClick={() => setOpen(false)}
+            className="absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center"
+            style={{
+              background: 'var(--glass)',
+              border: '1px solid var(--border)',
+              color: 'var(--muted)',
+            }}
+            aria-label="Close menu"
           >
-            {links.map((l, i) => (
-              <motion.div
-                key={l}
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: i * 0.07 }}
+            <CloseOutlined style={{ fontSize: 16 }} />
+          </button>
+
+          {links.map((l, i) => (
+            <motion.div
+              key={l}
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: i * 0.07 }}
+            >
+              <Link
+                to={l}
+                smooth
+                spy
+                onClick={() => setOpen(false)}
+                className="font-display font-bold text-4xl cursor-pointer capitalize hover:text-violet-500 transition-colors"
+                style={{ color: 'var(--text)' }}
               >
-                <Link
-                  to={l}
-                  smooth
-                  spy
-                  onClick={() => setOpen(false)}
-                  className="font-display font-bold text-4xl text-zinc-200 cursor-pointer capitalize hover:text-violet-400 transition-colors"
-                >
-                  {l}
-                </Link>
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {l}
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </Drawer>
     </>
   )
 }

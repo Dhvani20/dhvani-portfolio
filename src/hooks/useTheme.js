@@ -1,17 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useThemeCtx } from '../context/ThemeContext'
 
+/**
+ * Drop-in replacement — same API as before: { dark, toggle }
+ * Now backed by React context so the AntD ConfigProvider
+ * in main.jsx reacts to theme changes automatically.
+ */
 export function useTheme() {
-  const [dark, setDark] = useState(true)
-
-  useEffect(() => {
-    const stored = localStorage.getItem('theme')
-    if (stored) setDark(stored === 'dark')
-  }, [])
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    localStorage.setItem('theme', dark ? 'dark' : 'light')
-  }, [dark])
-
-  return { dark, toggle: () => setDark(d => !d) }
+  return useThemeCtx()
 }

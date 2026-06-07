@@ -1,6 +1,7 @@
-// Skills.jsx
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
+import { Tag, Row, Col, Tooltip } from 'antd'
+import { useTheme } from '../hooks/useTheme'
 import { skills } from '../data/portfolio'
 
 const colorMap = {
@@ -12,10 +13,15 @@ const colorMap = {
 
 export function Skills() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true })
+  const { dark } = useTheme()
+
+  const cardBg = dark ? 'rgba(255,255,255,0.025)' : '#ffffff'
+  const cardBorder = dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)'
+  const cardShadow = dark ? 'none' : '0 4px 20px rgba(0,0,0,0.06)'
 
   return (
-    <section id="skills" className="py-24 relative z-10" ref={ref}>
-      <div className="max-w-6xl mx-auto px-8">
+    <section id="skills" className="py-20 sm:py-24 relative z-10" ref={ref}>
+      <div className="max-w-6xl mx-auto px-6 sm:px-8">
 
         {/* Header */}
         <motion.div
@@ -24,7 +30,10 @@ export function Skills() {
           transition={{ duration: 0.7 }}
         >
           <div className="section-tag">Tech Stack</div>
-          <h2 className="font-display font-black text-4xl xl:text-5xl tracking-tight mb-2">
+          <h2
+            className="font-display font-black text-3xl sm:text-4xl xl:text-5xl tracking-tight mb-2"
+            style={{ color: 'var(--text)' }}
+          >
             Skills &amp;{' '}
             <span
               className="bg-clip-text text-transparent"
@@ -39,54 +48,72 @@ export function Skills() {
         </motion.div>
 
         {/* Cards grid */}
-        <div className="grid sm:grid-cols-2 gap-5">
+        <Row gutter={[20, 20]}>
           {skills.map((s, i) => {
             const c = colorMap[s.color]
             return (
-              <motion.div
-                key={s.category}
-                className="rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  background: 'rgba(255,255,255,0.025)',
-                  border: '1px solid rgba(255,255,255,0.07)',
-                  backdropFilter: 'blur(16px)',
-                }}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: i * 0.12 }}
-                whileHover={{ borderColor: 'rgba(255,255,255,0.14)' }}
-              >
-                {/* Header */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-xl"
-                    style={{ background: c.icon }}
-                  >
-                    {s.icon}
-                  </div>
-                  <span className="font-display font-bold text-lg text-white">{s.category}</span>
-                </div>
-
-                {/* Skill tags */}
-                <div className="flex flex-wrap gap-2">
-                  {s.items.map((item) => (
-                    <span
-                      key={item}
-                      className="px-3 py-1.5 font-mono text-xs rounded-lg transition-all duration-200 cursor-default"
-                      style={{
-                        background: c.tag,
-                        border: `1px solid ${c.tagBorder}`,
-                        color: c.text,
-                      }}
+              <Col xs={24} sm={12} key={s.category}>
+                <motion.div
+                  className="rounded-2xl p-7 h-full"
+                  style={{
+                    background: cardBg,
+                    border: `1px solid ${cardBorder}`,
+                    backdropFilter: 'blur(16px)',
+                    boxShadow: cardShadow,
+                  }}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: i * 0.12 }}
+                  whileHover={{
+                    y: -4,
+                    boxShadow: dark
+                      ? '0 8px 32px rgba(0,0,0,0.3)'
+                      : '0 12px 40px rgba(0,0,0,0.1)',
+                    borderColor: dark ? 'rgba(255,255,255,0.14)' : 'rgba(139,92,246,0.2)',
+                  }}
+                >
+                  {/* Header */}
+                  <div className="flex items-center gap-3 mb-5">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
+                      style={{ background: c.icon }}
                     >
-                      {item}
+                      {s.icon}
+                    </div>
+                    <span
+                      className="font-display font-bold text-lg"
+                      style={{ color: 'var(--text)' }}
+                    >
+                      {s.category}
                     </span>
-                  ))}
-                </div>
-              </motion.div>
+                  </div>
+
+                  {/* Skill tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {s.items.map((item) => (
+                      <Tooltip key={item} title={item} placement="top">
+                        <Tag
+                          style={{
+                            background: c.tag,
+                            borderColor: c.tagBorder,
+                            color: c.text,
+                            borderRadius: 8,
+                            padding: '4px 10px',
+                            fontFamily: "'JetBrains Mono', monospace",
+                            fontSize: 11,
+                            cursor: 'default',
+                          }}
+                        >
+                          {item}
+                        </Tag>
+                      </Tooltip>
+                    ))}
+                  </div>
+                </motion.div>
+              </Col>
             )
           })}
-        </div>
+        </Row>
       </div>
     </section>
   )

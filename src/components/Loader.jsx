@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Progress } from 'antd'
 
 export default function Loader() {
   const [visible, setVisible] = useState(true)
@@ -21,7 +22,7 @@ export default function Loader() {
       {visible && (
         <motion.div
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-6"
-          style={{ background: '#0c0c0e' }}
+          style={{ background: 'var(--loader-bg)' }}
           exit={{ opacity: 0, transition: { duration: 0.6 } }}
         >
           {/* Monogram */}
@@ -35,17 +36,15 @@ export default function Loader() {
             DD
           </motion.div>
 
-          {/* Progress bar */}
-          <div
-            className="w-48 h-0.5 rounded-full overflow-hidden"
-            style={{ background: 'rgba(255,255,255,0.06)' }}
-          >
-            <motion.div
-              className="h-full rounded-full"
-              style={{ background: 'linear-gradient(90deg, #8b5cf6, #f59e0b)' }}
-              initial={{ width: 0 }}
-              animate={{ width: `${pct}%` }}
-              transition={{ ease: 'linear' }}
+          {/* AntD Progress bar */}
+          <div style={{ width: 192 }}>
+            <Progress
+              percent={pct}
+              showInfo={false}
+              strokeColor={{ from: '#8b5cf6', to: '#f59e0b' }}
+              trailColor="var(--badge-bg)"
+              strokeLinecap="round"
+              size={[192, 2]}
             />
           </div>
 

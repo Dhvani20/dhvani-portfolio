@@ -4,36 +4,112 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ══════════════════════════════════════════════════════════════════════════
+   THEME VARIABLES
+   Light mode  = :root  (default, no class needed)
+   Dark mode   = html.dark (set by useTheme hook)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Backgrounds ── */
+  --bg:            #f4f4f9;
+  --bg2:           #ebebf4;
+  --bg3:           #e2e2ef;
+
+  /* ── Glass / card surfaces ── */
+  --glass:         rgba(255,255,255,0.75);
+  --glass2:        rgba(255,255,255,0.92);
+  --card-bg:       #ffffff;
+  --card-shadow:   0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --card-shadow-hover: 0 12px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+
+  /* ── Borders ── */
+  --border:        rgba(0,0,0,0.08);
+  --border2:       rgba(0,0,0,0.14);
+  --border3:       rgba(0,0,0,0.22);
+
+  /* ── Accents (same in both themes) ── */
+  --violet:        #8b5cf6;
+  --violet-d:      #6d28d9;
+  --amber:         #f59e0b;
+  --rose:          #f43f5e;
+  --sky:           #38bdf8;
+  --emerald:       #10b981;
+
+  /* ── Text ── */
+  --text:          #0d0d12;
+  --muted:         #52525b;
+  --subtle:        #a1a1aa;
+
+  /* ── Badge (tech tags, mono chips) ── */
+  --badge-bg:      rgba(0,0,0,0.05);
+  --badge-border:  rgba(0,0,0,0.1);
+  --badge-text:    #52525b;
+
+  /* ── Navbar ── */
+  --nav-bg:        rgba(244,244,249,0.9);
+  --nav-border:    rgba(0,0,0,0.08);
+
+  /* ── Inputs ── */
+  --input-bg:      #ffffff;
+  --input-border:  rgba(0,0,0,0.12);
+  --input-text:    #0d0d12;
+
+  /* ── Mobile drawer ── */
+  --drawer-bg:     rgba(244,244,249,0.98);
+
+  /* ── Scene / page background colour ── */
+  --scene-bg:      #f4f4f9;
+  --vignette-clr:  #f4f4f9;
+
+  /* ── Progress/loader ── */
+  --loader-bg:     #f4f4f9;
+}
+
+/* ── Dark Mode overrides ──────────────────────────────────────────────── */
+html.dark {
+  --bg:            #0c0c0e;
+  --bg2:           #131316;
+  --bg3:           #1a1a1f;
+
+  --glass:         rgba(255,255,255,0.03);
+  --glass2:        rgba(255,255,255,0.055);
+  --card-bg:       rgba(255,255,255,0.025);
+  --card-shadow:   none;
+  --card-shadow-hover: none;
+
+  --border:        rgba(255,255,255,0.07);
+  --border2:       rgba(255,255,255,0.12);
+  --border3:       rgba(255,255,255,0.18);
+
+  --text:          #f1f1f3;
+  --muted:         #71717a;
+  --subtle:        #3f3f46;
+
+  --badge-bg:      rgba(255,255,255,0.04);
+  --badge-border:  rgba(255,255,255,0.09);
+  --badge-text:    #a1a1aa;
+
+  --nav-bg:        rgba(12,12,14,0.85);
+  --nav-border:    rgba(255,255,255,0.07);
+
+  --input-bg:      rgba(255,255,255,0.03);
+  --input-border:  rgba(255,255,255,0.08);
+  --input-text:    #f1f1f3;
+
+  --drawer-bg:     rgba(12,12,14,0.98);
+
+  --scene-bg:      #0c0c0e;
+  --vignette-clr:  #0c0c0e;
+
+  --loader-bg:     #0c0c0e;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ══════════════════════════════════════════════════════════════════════════ */
+
 @layer base {
-  :root {
-    /* ── Background layers ── */
-    --bg:        #0c0c0e;
-    --bg2:       #131316;
-    --bg3:       #1a1a1f;
-
-    /* ── Glass ── */
-    --glass:     rgba(255,255,255,0.03);
-    --glass2:    rgba(255,255,255,0.055);
-
-    /* ── Borders ── */
-    --border:    rgba(255,255,255,0.07);
-    --border2:   rgba(255,255,255,0.12);
-    --border3:   rgba(255,255,255,0.18);
-
-    /* ── Accents ── */
-    --violet:    #8b5cf6;
-    --violet-d:  #6d28d9;
-    --amber:     #f59e0b;
-    --rose:      #f43f5e;
-    --sky:       #38bdf8;
-    --emerald:   #10b981;
-
-    /* ── Text ── */
-    --text:      #f1f1f3;
-    --muted:     #71717a;
-    --subtle:    #3f3f46;
-  }
-
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
@@ -46,6 +122,7 @@
     font-family: 'DM Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -61,13 +138,19 @@
   }
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   COMPONENTS
+   ══════════════════════════════════════════════════════════════════════════ */
+
 @layer components {
-  /* ── Card ── */
+  /* ── Glass card ── */
   .glass-card {
-    background: var(--glass);
+    background: var(--card-bg);
     border: 1px solid var(--border);
     backdrop-filter: blur(20px);
     border-radius: 1rem;
+    box-shadow: var(--card-shadow);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   /* ── Section tag (eyebrow) ── */
@@ -100,7 +183,7 @@
            transition-all duration-300 hover:-translate-y-0.5;
     background: var(--glass);
     border: 1px solid var(--border2);
-    color: #c4b5fd;
+    color: var(--violet);
     backdrop-filter: blur(12px);
   }
   .btn-outline:hover {
@@ -131,14 +214,38 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--border2), transparent);
   }
+
+  /* ── Theme-aware card ── */
+  .theme-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .theme-card:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  /* ── Heading text colour (theme-aware) ── */
+  .theme-heading { color: var(--text); }
+  .theme-muted   { color: var(--muted); }
+  .theme-subtle  { color: var(--subtle); }
+
+  /* ── Badge / tech chip ── */
+  .theme-badge {
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    color: var(--badge-text);
+  }
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   UTILITIES
+   ══════════════════════════════════════════════════════════════════════════ */
+
 @layer utilities {
-  /* Glow helpers */
   .glow-violet { box-shadow: 0 0 30px rgba(139,92,246,0.2); }
   .glow-amber  { box-shadow: 0 0 30px rgba(245,158,11,0.2); }
-
-  /* Text sizes */
   .text-glow-violet { text-shadow: 0 0 24px rgba(139,92,246,0.4); }
 }
 
@@ -147,3 +254,165 @@
 
 /* Remove Three.js canvas interference */
 canvas { display: block; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ANT DESIGN OVERRIDES — DARK MODE
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Inputs */
+.ant-input,
+.ant-input-affix-wrapper {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+  border-radius: 12px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  padding: 10px 14px !important;
+  transition: all 0.25s ease !important;
+}
+.ant-input:hover,
+.ant-input-affix-wrapper:hover {
+  border-color: rgba(139,92,246,0.4) !important;
+}
+.ant-input:focus,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 2px rgba(139,92,246,0.15) !important;
+}
+.ant-input::placeholder { color: var(--subtle) !important; }
+
+/* Textarea */
+.ant-input.ant-input-lg { min-height: 120px; resize: vertical; }
+
+/* Form labels */
+.ant-form-item-label > label {
+  color: var(--muted) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.18em !important;
+}
+
+/* Form error messages */
+.ant-form-item-explain-error {
+  color: #f43f5e !important;
+  font-size: 11px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Buttons */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(139,92,246,0.3) !important;
+}
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
+  box-shadow: 0 8px 32px rgba(139,92,246,0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Drawer */
+.ant-drawer-content {
+  background: var(--drawer-bg) !important;
+  backdrop-filter: blur(20px) !important;
+}
+.ant-drawer-body { padding: 24px !important; }
+
+/* Tags */
+.ant-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  border-radius: 8px;
+}
+
+/* Timeline */
+.ant-timeline .ant-timeline-item-content {
+  color: var(--text);
+}
+
+/* Segmented */
+.ant-segmented {
+  background: var(--badge-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+}
+.ant-segmented-item {
+  color: var(--muted) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  transition: all 0.2s ease !important;
+}
+.ant-segmented-item-selected {
+  background: rgba(139,92,246,0.15) !important;
+  color: var(--violet) !important;
+}
+
+/* Notification */
+.ant-notification-notice {
+  background: var(--bg3) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(20px) !important;
+}
+.ant-notification-notice-message { color: var(--text) !important; }
+.ant-notification-notice-description { color: var(--muted) !important; }
+
+/* Card */
+.ant-card {
+  background: var(--card-bg) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: background 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* Progress */
+.ant-progress-inner { background: var(--badge-bg) !important; }
+
+/* Tooltip */
+.ant-tooltip-inner {
+  background: var(--bg3) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+}
+.ant-tooltip-arrow-content { background: var(--bg3) !important; }
+
+/* Statistic */
+.ant-statistic-title { color: var(--muted) !important; font-size: 11px !important; }
+
+/* Light-mode specific overrides */
+html:not(.dark) .ant-input,
+html:not(.dark) .ant-input-affix-wrapper {
+  background: #ffffff !important;
+  border-color: rgba(0,0,0,0.12) !important;
+  color: #0d0d12 !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+}
+
+html:not(.dark) .ant-segmented {
+  background: rgba(0,0,0,0.04) !important;
+  border-color: rgba(0,0,0,0.08) !important;
+}
+
+html:not(.dark) .ant-segmented-item-selected {
+  background: rgba(139,92,246,0.1) !important;
+  color: #6d28d9 !important;
+}
+
+/* Transition all theme-sensitive elements smoothly */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+/* But don't slow down transform/opacity animations */
+[style*="transform"],
+[class*="motion"] {
+  transition-property: none;
+}
