@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Background layers ── */
+    --bg:        #0c0c0e;
+    --bg2:       #131316;
+    --bg3:       #1a1a1f;
+
+    /* ── Glass ── */
+    --glass:     rgba(255,255,255,0.03);
+    --glass2:    rgba(255,255,255,0.055);
+
+    /* ── Borders ── */
+    --border:    rgba(255,255,255,0.07);
+    --border2:   rgba(255,255,255,0.12);
+    --border3:   rgba(255,255,255,0.18);
+
+    /* ── Accents ── */
+    --violet:    #8b5cf6;
+    --violet-d:  #6d28d9;
+    --amber:     #f59e0b;
+    --rose:      #f43f5e;
+    --sky:       #38bdf8;
+    --emerald:   #10b981;
+
+    /* ── Text ── */
+    --text:      #f1f1f3;
+    --muted:     #71717a;
+    --subtle:    #3f3f46;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply overflow-x-hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.25);
+    color: #c4b5fd;
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--violet);
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* ── Card ── */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    border-radius: 1rem;
+  }
+
+  /* ── Section tag (eyebrow) ── */
+  .section-tag {
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] mb-3;
+    color: var(--violet);
+  }
+  .section-tag::before {
+    content: '';
+    @apply block w-6 h-px;
+    background: var(--violet);
+    opacity: 0.7;
+  }
+
+  /* ── Primary button ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-sm
+           transition-all duration-300 hover:-translate-y-0.5;
+    background: linear-gradient(135deg, var(--violet), var(--violet-d));
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(139,92,246,0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(139,92,246,0.45);
+  }
+
+  /* ── Outline button ── */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-7 py-3 rounded-full font-medium text-sm
+           transition-all duration-300 hover:-translate-y-0.5;
+    background: var(--glass);
+    border: 1px solid var(--border2);
+    color: #c4b5fd;
+    backdrop-filter: blur(12px);
+  }
+  .btn-outline:hover {
+    border-color: var(--border3);
+    background: var(--glass2);
+  }
+
+  /* ── Gradient text ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Noise texture overlay ── */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* ── Horizontal rule ── */
+  .h-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+  }
+}
+
+@layer utilities {
+  /* Glow helpers */
+  .glow-violet { box-shadow: 0 0 30px rgba(139,92,246,0.2); }
+  .glow-amber  { box-shadow: 0 0 30px rgba(245,158,11,0.2); }
+
+  /* Text sizes */
+  .text-glow-violet { text-shadow: 0 0 24px rgba(139,92,246,0.4); }
+}
+
+/* Framer Motion — prevent FOUC */
+[data-framer-component-type] { will-change: transform, opacity; }
+
+/* Remove Three.js canvas interference */
+canvas { display: block; }
